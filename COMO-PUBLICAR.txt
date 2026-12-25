@@ -1,0 +1,87 @@
+TREINO ATIVO: COMO USAR NO CELULAR E ATUALIZAR SEM PERDER DADOS
+================================================================
+
+O QUE TEM NESTA PASTA
+- index.html ............. o aplicativo. É o ÚNICO arquivo que você troca quando houver versão nova.
+- sw.js, manifest.webmanifest, icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png
+  ......................... deixam o app instalável e fazem ele abrir sem internet.
+                            Você publica uma vez e não mexe mais.
+
+
+PASSO 1: GUARDAR OS DADOS QUE VOCÊ JÁ TEM (só se já usou o app)
+Os dados ficam no navegador onde você usou. Em um endereço novo o app começa vazio.
+Por isso, antes de publicar:
+  a) Abra o app do MESMO jeito e no MESMO navegador de sempre.
+  b) Toque na engrenagem (configurações) > "Dados, backup e atualização" > Exportar.
+     Guarde o arquivo treino-backup-....json (por exemplo, mande para você por e-mail ou OneDrive).
+  Se seus treinos não aparecerem ao abrir, você abriu por outro caminho ou outro navegador:
+  abra do mesmo jeito que usava antes.
+
+
+PASSO 2: PUBLICAR EM UM SITE (uma vez só). Exemplo com GitHub Pages, gratuito
+  1) Crie uma conta em github.com e um repositório NOVO e PÚBLICO (por exemplo, "treino").
+     No plano gratuito, o repositório precisa ser público para o GitHub Pages funcionar.
+  2) Descompacte o .zip no computador.
+  3) Na página do repositório: Add file > Upload files. Arraste os ARQUIVOS da pasta
+     (não a pasta em si, e não o .zip). Depois clique em Commit changes.
+  4) Settings > Pages > "Build and deployment" > Source: "Deploy from a branch".
+     Em Branch, escolha "main" e a pasta "/ (root)". Clique em Save.
+  5) Aguarde alguns minutos. O endereço do app aparece em Settings > Pages, parecido com:
+     https://SEU-USUARIO.github.io/treino/
+  Observação: o site é público (qualquer pessoa com o link abre o app VAZIO).
+  Seus treinos NÃO vão para o GitHub: ficam só no seu celular.
+
+
+PASSO 3: INSTALAR NO CELULAR
+  Android (Chrome): abra o endereço > menu (3 pontinhos) > "Instalar app".
+  iPhone (Safari):  abra o endereço > botão Compartilhar > "Adicionar à Tela de Início".
+                    Abra sempre pelo ícone novo. No iPhone isso é importante: sites que
+                    ficam cerca de uma semana sem uso no Safari podem ter os dados apagados;
+                    o app instalado na tela inicial não entra nessa regra.
+
+
+PASSO 4: TRAZER SEUS DADOS PARA O CELULAR (se fez o Passo 1)
+  Envie o arquivo .json para o celular (e-mail, WhatsApp, OneDrive...).
+  No app instalado: engrenagem > "Dados, backup e atualização" > Importar > escolha o arquivo.
+
+
+COMO ATUALIZAR O APP (sempre que receber um index.html novo)
+  1) No repositório: Add file > Upload files > arraste o novo index.html.
+     Com o mesmo nome, ele substitui o antigo. Clique em Commit changes.
+  2) Aguarde alguns minutos.
+  3) Abra o app no celular. Ele baixa a versão nova sozinho. Se já estava aberto,
+     aparece "Nova versão disponível": toque em Atualizar.
+  Só troque os outros arquivos (sw.js, ícones...) se eu avisar.
+  Se você mesmo editar o index.html, mude o número na linha <meta name="app-version" ...>
+  para o aviso de nova versão aparecer no app que já está aberto.
+
+
+SEUS DADOS ESTÃO SEGUROS?
+  - Atualizar o index.html NÃO apaga seus dados. Eles ficam no navegador, separados do código.
+  - Antes de abrir cada versão nova, o app guarda uma cópia automática dos seus dados.
+    Para voltar a ela: engrenagem > "Dados, backup e atualização" > "Restaurar esta cópia".
+  - Celular e computador têm dados SEPARADOS. Para copiar de um para o outro, use Exportar e Importar.
+  - NÃO troque o endereço do site: os dados pertencem ao endereço. Se precisar mudar,
+    exporte antes e importe no endereço novo.
+  - Limpar os dados do navegador ou desinstalar o app pode apagar tudo.
+    Faça um Exportar de vez em quando (por exemplo, uma vez por mês).
+
+
+IDIOMAS (PORTUGUÊS, INGLÊS E ESPANHOL)
+  - Na primeira abertura, o app usa o idioma do celular (inglês, espanhol ou português).
+    Quem já usava o app continua em português até trocar.
+  - Para trocar: engrenagem (configurações) > Idioma > Português, English ou Español.
+    O app recarrega sozinho; seus treinos, academias e equipamentos não mudam.
+  - Só o que o app escreve é traduzido (menus, avisos, nomes e instruções dos exercícios).
+    O que você digitou (nomes de academias, aparelhos, treinos e exercícios próprios) continua como você escreveu.
+  - O idioma fica salvo junto com os dados e vai no backup.
+
+
+TIPOS DE REGISTRO (VERSÃO 2026-12-21.3)
+  - Força: carga e repetições (como sempre).
+  - Tempo: alongamentos, prancha e escalador. Você anota os segundos de cada série.
+  - Cardio: esteira, bicicleta, escada, elíptico etc. Você anota minutos, distância (km) e nível
+    (na esteira, a inclinação em %). Cardio e tempo não usam equipamento, carga nem equivalência.
+  - Ao criar um exercício próprio, escolha o tipo em "Tipo de registro".
+  - Treinos feitos antes dessa versão não são alterados. A prancha que você já tinha registrado
+    continua valendo: o número que você digitou em "repetições" passa a ser lido como segundos.
